@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WOLF CARD SELLER</title>
+  <style>
+    body {font-family: Arial; background:#0f172a; color:white; text-align:center;}
+    h1 {margin:20px; color:#f43f5e;}
+    .grid {display:grid; grid-template-columns:repeat(4,1fr); gap:20px; padding:20px;}
+    .card {background:#1e293b; border-radius:12px; padding:10px;}
+    .img-box {width:100%; height:120px; background-image:url('your-image.jpg'); background-size:300% 300%; border-radius:10px;}
+
+    .img1{background-position:0% 0%;}
+    .img2{background-position:50% 0%;}
+    .img3{background-position:100% 0%;}
+    .img4{background-position:0% 50%;}
+    .img5{background-position:50% 50%;}
+    .img6{background-position:100% 50%;}
+    .img7{background-position:0% 100%;}
+    .img8{background-position:50% 100%;}
+
+    .price{margin:10px; color:#22c55e;}
+    button{padding:10px; border:none; border-radius:8px; background:#f43f5e; color:white; cursor:pointer;}
+
+    .payment{
+      display:none;
+      position:fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background:#000000e0;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .pay-box{
+      background:#1e293b;
+      padding:20px;
+      border-radius:12px;
+      width:300px;
+    }
+
+    .pay-box img{width:200px; margin:10px 0;}
+
+    input{
+      width:90%;
+      padding:8px;
+      margin:10px 0;
+      border-radius:6px;
+      border:none;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🐺 WOLF CARD SELLER</h1>
+
+<div class="grid">
+
+<div class="card"><div class="img-box img1"></div><div class="price">₹100</div><button onclick="openPay(100)">Buy Now</button></div>
+<div class="card"><div class="img-box img2"></div><div class="price">₹200</div><button onclick="openPay(200)">Buy Now</button></div>
+<div class="card"><div class="img-box img3"></div><div class="price">₹300</div><button onclick="openPay(300)">Buy Now</button></div>
+<div class="card"><div class="img-box img4"></div><div class="price">₹400</div><button onclick="openPay(400)">Buy Now</button></div>
+
+<div class="card"><div class="img-box img5"></div><div class="price">₹500</div><button onclick="openPay(500)">Buy Now</button></div>
+<div class="card"><div class="img-box img6"></div><div class="price">₹600</div><button onclick="openPay(600)">Buy Now</button></div>
+<div class="card"><div class="img-box img7"></div><div class="price">₹700</div><button onclick="openPay(700)">Buy Now</button></div>
+<div class="card"><div class="img-box img8"></div><div class="price">₹800</div><button onclick="openPay(800)">Buy Now</button></div>
+
+</div>
+
+<!-- PAYMENT POPUP -->
+<div class="payment" id="paymentBox">
+  <div class="pay-box">
+    <h2>💳 Payment</h2>
+    <p>UPI ID: UPI-LAKSHYA2310@FAM</p>
+    <img src="qr.jpg">
+
+    <input type="text" id="utr" placeholder="Enter UTR Number">
+
+    <button onclick="verifyPayment()">Check Payment</button>
+    <p id="status"></p>
+
+    <button onclick="closePay()">Close</button>
+  </div>
+</div>
+
+<script>
+let currentPrice = 0;
+
+function openPay(price){
+  currentPrice = price;
+  document.getElementById('paymentBox').style.display='flex';
+}
+
+function closePay(){
+  document.getElementById('paymentBox').style.display='none';
+}
+
+function verifyPayment(){
+  const utr = document.getElementById('utr').value;
+
+  if(utr.length < 6){
+    document.getElementById('status').innerText = "❌ Invalid UTR";
+    return;
+  }
+
+  // Always unverified but still deliver
+  document.getElementById('status').innerText = "⚠️ Payment Unverified (Manual Check Required)";
+
+  setTimeout(()=>{
+    alert("🎉 Order Created!
+Your Card Details: CARD_" + currentPrice);
+  },1000);
+}
+</script>
+
+</body>
+</html>
